@@ -183,3 +183,17 @@ details[open] .pull .out{display:none}
   .slot,.rise{opacity:1 !important;transform:none !important}
   section{break-inside:avoid}
 }
+
+/* agent findings */
+.block-inner{margin-top:36px}
+.block-inner>h3{font-size:clamp(1.5rem,1rem + 1.2vw,2.25rem);margin-bottom:16px}
+.learned{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.learned>div{background:var(--tray);padding:clamp(20px,2.5vw,32px)}
+.learned h4{margin:0 0 10px;font-size:var(--step-body);font-weight:600;line-height:1.35}
+.tablewrap{overflow-x:auto;margin-top:18px}
+.tests{width:100%;border-collapse:collapse;font-size:var(--step-small)}
+.tests th{text-align:left;font-weight:600;padding:10px 12px 10px 0;color:var(--paper-2)}
+.tests td{padding:10px 12px 10px 0;border-top:1px solid var(--unit);vertical-align:top}
+.tests td:last-child{font-weight:600}
+@media (max-width:820px){.learned{grid-template-columns:minmax(0,1fr)}}
+@media print{.learned>div{background:none !important}}
