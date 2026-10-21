@@ -31,6 +31,8 @@ p{margin:0;text-wrap:pretty}
 .top nav{display:flex;align-items:center;gap:4px}
 .top nav a{text-decoration:none;font-weight:600;padding:12px 14px}
 .top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.top nav a.lang{border:2px solid var(--ink);padding:10px 12px;margin:0 6px}
+.top nav a.lang:hover{background:var(--ink);color:var(--ground);text-decoration:none}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--accent);color:var(--ink);font-weight:600;text-decoration:none;transition:transform .2s var(--ease),background-color .2s ease}
 .btn:hover{background:#FFD24A}
 .btn:active{transform:scale(.97)}
@@ -109,7 +111,10 @@ details[open] .pull .out{display:none}
   .blade .go{justify-self:start}
 }
 @media (max-width:600px){
-  .top nav a:not(.btn){display:none}
+  .top nav > *{display:none}
+  .top nav > .lang,.top nav > a[href="cv.html"]:not(.btn){display:inline-flex}
+  .top{gap:10px}
+  .mark{white-space:nowrap}
   .mark{font-size:1.5rem}
   .hero .lead,.hero .actions{margin-top:32px}
   .bays{grid-template-columns:minmax(0,1fr)}
