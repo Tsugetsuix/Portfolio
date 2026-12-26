@@ -126,3 +126,5 @@ h2{font-size:clamp(1.9rem,1.5rem + 1.6vw,2.75rem);line-height:1.05}h3{font-size:
 .contact h2{font-size:clamp(2rem,1.6rem + 2vw,3rem)}
 @media print{.hd,.sky{background:none}.ph h1{font-size:26pt}}
 @media print{:root{color-scheme:light;--ground:#fff;--sky:#fff;--sky-ink:#111;--ink:#111;--soft:#444;--line:#bbb;--panel:#fff;--card:#fff;--side:#fff}body{background:#fff;color:#111}}
+.show{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}.contact .mail.show{display:block}
+@media print{.show,noscript{display:none}}
