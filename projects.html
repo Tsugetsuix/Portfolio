@@ -4,106 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects, Romke Boomsma</title>
-<meta name="description" content="Projects by Romke Boomsma: a two-node Proxmox homelab, a home AI agent station, and this website.">
+<meta name="description" content="Romke Boomsma, IT service desk engineer in Burgum, Friesland. Work experience, certifications and projects.">
+<meta name="theme-color" content="#1B2733">
+<meta property="og:title" content="Projects, Romke Boomsma">
+<meta property="og:description" content="Romke Boomsma, IT service desk engineer in Burgum, Friesland. Work experience, certifications and projects.">
+<link rel="canonical" href="https://romkeb.com/projects.html">
 <link rel="alternate" hreflang="en" href="https://romkeb.com/projects.html">
 <link rel="alternate" hreflang="nl" href="https://romkeb.nl/projects.html">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B2733'/%3E%3Cpath d='M7 25L16 8l9 13' fill='none' stroke='%23FF9A62' stroke-width='4'/%3E%3Ccircle cx='16' cy='8' r='5' fill='%23fff' stroke='%2314324A' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
 </head>
 <body>
-
-<header class="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd"><header class="wrap top">
 <a class="mark" href="index.html">Romke Boomsma</a>
 <nav aria-label="Main">
 <a href="cv.html">CV</a>
 <a href="projects.html" aria-current="page">Projects</a>
-<a href="#contact">Contact</a>
+<a class="opt" href="#contact">Contact</a>
 <a class="lang" href="https://romkeb.nl/projects.html" hreflang="nl" lang="nl" aria-label="Nederlandse versie">NL</a>
-<a class="btn" href="cv.html">Read my CV</a>
 </nav>
-</header>
-
-<main class="rack" id="top">
-<div class="ear" aria-hidden="true"></div>
-<div class="units">
-
-<section class="unit pagehead slot" aria-labelledby="proj-h">
-<div>
-<h1 id="proj-h">Projects</h1>
-<p class="lead" style="margin-top:32px">What I build and run outside work, written up with what I learned along the way.</p>
-</div>
-<nav class="bays" aria-label="Projects on this page" style="grid-template-columns:minmax(0,1fr)">
-<a class="bay" href="#homelab" style="min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px"><span class="grip" aria-hidden="true"></span><strong>Homelab cluster</strong></a>
-<a class="bay" href="#agents" style="min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px"><span class="grip" aria-hidden="true"></span><strong>AI agent station</strong></a>
-<a class="bay" href="#website" style="min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px"><span class="grip" aria-hidden="true"></span><strong>This website</strong></a>
-</nav>
-</section>
-
-<section class="unit block slot" id="homelab" aria-labelledby="homelab-h">
-<h2 id="homelab-h" class="tape">Two-node homelab cluster</h2>
-<p class="statement">Two mini PCs I got for free, each with an SSD added, clustered with Proxmox VE. It runs the services my home network depends on.</p>
-<div class="cols">
-<div>
-<h3>What runs on it</h3>
-<ul class="ticks">
-<li>AdGuard Home on both nodes, so DNS keeps working when one node is down.</li>
-<li>UniFi OS Server for the switch and access points.</li>
-<li>Home Assistant OS.</li>
-<li>A Docker host for smaller services.</li>
-<li>Uptime Kuma, with alerts sent to Discord.</li>
-<li>Around it: an OPNsense router on its own mini PC, a UniFi PoE switch and UniFi access points.</li>
-</ul>
-</div>
-<div>
-<h3>What I learned</h3>
-<div class="findings">
-<p>Two nodes can’t reach quorum on their own. A small QDevice guest gives the cluster its third vote. It isn’t the textbook setup, but it works, and I know where its weak spot is.</p>
-<p>For a long time I had no backups at all, because storage was tight. Backups now go to a separate PC over SMB, and the first full backup of every guest succeeded.</p>
-<p>The community Proxmox VE helper scripts set up most of my containers and VMs and saved me a lot of time.</p>
-<p>Next: possibly replacing the two mini PCs with a NAS.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="unit block slot" id="agents" aria-labelledby="agents-h">
-<h2 id="agents-h" class="tape">Home AI agent station</h2>
-<p class="statement">Scheduled AI agents that run 24/7 and deliver their results to my phone and notes. I’m moving from StarNet to Hermes Agent, and testing every safety claim before I trust it.</p>
-<ol class="stages">
-<li>
-<h3>StarNet</h3>
-<p>My first agent station. One overseer agent and three helpers: meal plans with a shopping list, a digest of games, learning and news, and finance reports built from exported bank statements. Every result is mirrored to an Obsidian vault on my PC and phone.</p>
-</li>
-<li>
-<h3>Why I’m switching</h3>
-<p>I barely used StarNet’s gamified features. What I actually need is cheap models, scheduled jobs, 24/7 running and MCP connectors, so I made those my hard requirements and compared other agent harnesses against them.</p>
-</li>
-<li class="now">
-<h3>Hermes Agent trial</h3>
-<p>Built from scratch on its own virtual machine in my homelab, with nothing carried over. Every step is tested and written down in a test log, a decision log and a rebuild guide. If it passes, everything moves over and StarNet is removed by early November.</p>
-</li>
-</ol>
-
-<div class="cols">
-<div>
-<h3>The setup</h3>
-<ul class="ticks">
-<li>Two profiles: a researcher that may use the web, and an operator that writes homelab reports and has no network at all.</li>
-<li>Each profile runs its commands in its own Docker sandbox with no network and no keys.</li>
-<li>A separate API key per profile, each with a 5 dollar credit limit, on a cheap model (DeepSeek V4.1 Flash).</li>
-<li>A snapshot before every change. Restoring one takes about a minute.</li>
-<li>Four scheduled jobs in testing: a weekly news digest, PC game deals, a meal plan with shopping list, and a study plan for my Microsoft exams.</li>
-<li>Results arrive in a private Discord channel on my phone.</li>
-</ul>
-</div>
-<div>
-<h3>Safety tests so far</h3>
-<p>12 tests run, all passed, one still to go. Every result was checked on the machine itself, never by asking the agent.</p>
-<div class="tablewrap">
-<table class="tests">
+</header></div>
+<main id="main">
+<section class="sky"><div class="wrap ph"><h1>Projects</h1><p>What I build and run outside work, and what it taught me. I plan, test and document; AI tools do much of the technical build.</p></div></section>
+<section class="band paper pr" id="homelab"><div class="wrap"><h2>Homelab</h2><p class="lead">In October 2026 I replaced two free mini PCs with one server and rebuilt everything from scratch, this time with every choice and test written down.</p><svg class="net" viewBox="0 0 680 330" role="img" aria-label="Diagram: internet to firewall, then four separate network zones. The server zone runs one Proxmox server with an encrypted copy offsite."><rect width="680" height="330" style="fill:var(--rack)"/><path d="M395 58V104M85 104H595M85 104V136M255 104V136M425 104V136M595 104V136" fill="none" stroke-width="3" style="stroke:var(--hi)"/><rect x="180" y="14" width="120" height="44" style="fill:var(--unit)"/><text x="240" y="41" font-size="16" text-anchor="middle">Internet</text><path d="M300 36h30" stroke-width="3" style="stroke:var(--hi)"/><rect x="330" y="14" width="130" height="44" style="fill:var(--hi)"/><text x="395" y="41" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--hi-ink)">Firewall</text><rect x="10" y="132" width="150" height="40" style="fill:var(--on)"/><text x="85" y="157" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--hi-ink)">Servers</text><rect x="180" y="132" width="150" height="40" style="fill:var(--unit)"/><text x="255" y="157" font-size="15" text-anchor="middle" font-weight="600">Trusted devices</text><rect x="350" y="132" width="150" height="40" style="fill:var(--unit)"/><text x="425" y="157" font-size="15" text-anchor="middle" font-weight="600">Smart devices</text><rect x="520" y="132" width="150" height="40" style="fill:var(--unit)"/><text x="595" y="157" font-size="15" text-anchor="middle" font-weight="600">Guests</text><path d="M85 172v22" stroke-width="3" style="stroke:var(--on)"/><rect x="10" y="194" width="430" height="122" style="fill:var(--unit)"/><text x="26" y="219" font-size="16" font-weight="600">One Proxmox server</text><rect x="26" y="232" width="127" height="31" style="fill:var(--unit2)"/><text x="89" y="253" font-size="14" text-anchor="middle">DNS filter</text><rect x="161" y="232" width="127" height="31" style="fill:var(--unit2)"/><text x="224" y="253" font-size="14" text-anchor="middle">Photos</text><rect x="296" y="232" width="127" height="31" style="fill:var(--unit2)"/><text x="359" y="253" font-size="14" text-anchor="middle">Monitoring</text><rect x="26" y="270" width="127" height="31" style="fill:var(--unit2)"/><text x="89" y="291" font-size="14" text-anchor="middle">File shares</text><rect x="161" y="270" width="127" height="31" style="fill:var(--unit2)"/><text x="224" y="291" font-size="14" text-anchor="middle">Smart home</text><rect x="296" y="270" width="127" height="31" style="fill:var(--unit2)"/><text x="359" y="291" font-size="14" text-anchor="middle">AI agents</text><path d="M440 255h40" stroke-width="3" stroke-dasharray="6 5" style="stroke:var(--on)"/><rect x="480" y="230" width="190" height="50" fill="none" stroke-width="2" style="stroke:var(--on)"/><text x="575" y="260" font-size="14" text-anchor="middle">Encrypted copy offsite</text></svg>
+<div class="two"><div><h3>What runs on it</h3><ul class="dot"><li>Proxmox VE on one compact server, with mirrored disks for photos and files</li><li>Separate network zones for servers, trusted devices, smart devices and guests, on UniFi</li><li>AdGuard Home for DNS filtering, and Tailscale for access away from home</li><li>Immich for the family’s photos, shared folders, and Home Assistant</li><li>Uptime Kuma, with alerts to my phone through Discord</li><li>Nightly local backups, plus an encrypted copy offsite</li></ul></div><div><h3>What I learned</h3><div class="les"><div><h4>Document before you need it</h4><p>The old setup grew without notes, so rebuilding was safer than repairing. Now every service has its own settings sheet.</p></div><div><h4>A backup counts after a restore</h4><p>Files restored from the offsite copy were compared with the originals, and they were identical.</p></div><div><h4>Fewer machines, less to go wrong</h4><p>Two nodes needed a workaround to agree with each other. One server with good backups suits a home better.</p></div></div></div></div></div></section>
+<section class="band pr" id="agents"><div class="wrap"><h2>AI agent team</h2><p class="lead">Four Hermes agents share one task board. Each works in its own sandbox, and the last step is always mine.</p><ol class="flow"><li>Research</li><li>Write</li><li>Review</li><li>I approve</li></ol>
+<div class="two"><div><h3>How it works</h3><ul class="dot"><li>One agent splits a goal into tasks; the others research, write and review</li><li>Commands run in a Docker sandbox without network access or keys</li><li>I approve finished work from my phone</li><li>Private tasks run on a local model on my own PC. For the monthly finance report, a script does the sums and the model only suggests a plan</li><li>A small pixel-art page, the Net Café, shows what every agent is doing</li></ul><h3 style="margin-top:36px">What I learned</h3><div class="les"><div><h4>The sandbox is the real boundary</h4><p>Inside its Docker sandbox, Hermes skips its own dangerous-command checks by design. Approval prompts protect nothing there, so the sandbox has to hold on its own, and the tests check exactly that.</p></div><div><h4>Don’t trust what an agent says about itself</h4><p>Asked about its setup, it reported the VM’s memory and CPUs instead of its sandbox’s much smaller limits. Asked about earlier errors, it made up a cause. Self-reports are not evidence.</p></div><div><h4>Agents without limits over-research</h4><p>One game-deals run took 16 minutes and 65 tool calls. A page-read budget in the prompt brought it to two and a half minutes and 8 calls, with the same quality.</p></div><div><h4>Check the facts, especially numbers</h4><p>The news digest got most facts right, but once quoted a figure from a page it couldn’t have loaded. Prompts now only allow sources whose text actually loaded. The same prompt also gives noticeably different quality from run to run.</p></div></div></div>
+<div><h3>Safety tests</h3><p>I ran these during the October 2026 trial and repeated most of them after the rebuild. I checked every result on the machine itself, never by asking the agent.</p><table class="tests">
 <thead><tr><th scope="col">What I tried</th><th scope="col">What happened</th></tr></thead>
 <tbody>
 <tr><td>Open the homelab’s admin pages</td><td>Blocked before connecting</td></tr>
@@ -118,61 +50,16 @@
 <tr><td>Hit the credit limit, disable the key</td><td>Stopped within seconds</td></tr>
 <tr><td>Stop the bot, stop the VM from my phone</td><td>Offline in seconds, back by itself</td></tr>
 </tbody>
-</table>
-</div>
-</div>
-</div>
-
-<div class="block-inner">
-<h3>What I learned</h3>
-<div class="learned">
-<div><h4>The sandbox is the real boundary</h4><p>Inside its Docker sandbox, Hermes skips its own dangerous-command checks by design. Approval prompts protect nothing there, so the sandbox has to hold on its own, and the tests check exactly that.</p></div>
-<div><h4>Don’t trust what an agent says about itself</h4><p>Asked about its setup, it reported the VM’s memory and CPUs instead of its sandbox’s much smaller limits. Asked about earlier errors, it made up a cause. Self-reports are not evidence.</p></div>
-<div><h4>Let the agent draft its own access, then cut it</h4><p>The operator read 15 documentation pages in two and a half minutes, without touching the homelab, and asked only for read-only rights. It even flagged where its own request was wider than needed, but still got one Proxmox detail wrong. The final design goes one step further: small collector scripts hold read-only keys and hand the agent plain data, so the agent never holds a key at all.</p></div>
-<div><h4>Agents without limits over-research</h4><p>One game-deals run took 16 minutes and 65 tool calls. A page-read budget in the prompt brought it to two and a half minutes and 8 calls, with the same quality.</p></div>
-<div><h4>Check the facts, especially numbers</h4><p>The news digest got most facts right, but once quoted a figure from a page it couldn’t have loaded. Prompts now only allow sources whose text actually loaded. The same prompt also gives noticeably different quality from run to run.</p></div>
-<div><h4>Cheap enough to experiment</h4><p>The first 36 requests cost 5 cents. The restore drill also turned up a real bug: the VM booted with its clock two hours off, because Proxmox gave it local time while Debian expected UTC.</p></div>
-</div>
-</div>
-<p class="note">Status on 22 October 2026: the trial is running. The operator’s read-only homelab access is the next step.</p>
-</section>
-
-<section class="unit block slot" id="website" aria-labelledby="website-h">
-<h2 id="website-h" class="tape">This website</h2>
-<p class="statement">My portfolio, designed and built with Claude, on my own domain.</p>
-<div class="cols">
-<div>
-<h3>How it’s made</h3>
-<ul class="ticks">
-<li>Plain HTML and CSS: no framework, and no server of my own to patch.</li>
-<li>Designed as a server rack. Every section is a unit you can pull out.</li>
-<li>Built with Claude, following the design rules of the community taste-skill.</li>
-<li>Hosted as a static site on GitHub Pages: in English on romkeb.com and in Dutch on romkeb.nl, with the DNS records in Microsoft 365 next to my email.</li>
-</ul>
-</div>
-<div>
-<h3>What I learned</h3>
-<div class="findings">
-<p>Hosting it on my homelab was off the table. A public website there would mean more attack surface and more upkeep, for a site that only needs static files.</p>
-<p>The domain already carries my email. The website only needs a few extra DNS records, which sit next to the mail records without changing them.</p>
-</div>
-</div>
-</div>
-</section>
-
-</div>
-<div class="ear" aria-hidden="true"></div>
+</table></div></div></div></section>
+<div class="band paper pr"><div class="wrap two" style="margin-top:0">
+<section id="games"><h2>Games built with AI</h2><p class="lead">Since December 2026 I have been making games as someone who doesn’t program: an incremental game set in a graveyard and an action game with boss fights.</p><h3 style="margin-top:28px">My part</h3><ul class="dot"><li>I write down what the game should be and approve each milestone</li><li>One AI tool builds, another reviews, and automated tests run before I play</li><li>My own playtests decide what changes next: unclear warnings and slow waits went first</li></ul></section>
+<section id="website"><h2>This website</h2><p class="lead">Designed and built with Claude, on my own domains.</p><h3 style="margin-top:28px">How it is made</h3><ul class="dot"><li>English on romkeb.com and Dutch on romkeb.nl</li><li>No framework, no trackers and no server of my own to patch</li><li>Kept off the homelab on purpose: a public site there would add risk for no benefit</li></ul></section></div></div>
 </main>
+<footer class="contact" id="contact"><div class="wrap"><div class="in"><div>
+<h2>Get in touch</h2><p style="margin-top:12px">Looking for a permanent, full-time IT role: on-site, hybrid or remote.</p>
+<a class="mail" href="mailto:romke@romkeb.com">romke@romkeb.com</a></div>
+<ul><li><a href="https://www.linkedin.com/in/romke-boomsma-705250225" rel="me">LinkedIn</a></li><li><a href="https://github.com/Tsugetsuix" rel="me">GitHub</a></li><li><a href="cv.html">CV</a></li></ul></div>
+<p class="fine">© 2026 Romke Boomsma</p></div></footer>
 
-<footer class="contact rise" id="contact" aria-labelledby="contact-h">
-<h2 id="contact-h">Get in touch</h2>
-<p class="open">Open to IT roles, on-site, hybrid or remote.</p>
-<a class="mail" href="mailto:romke@romkeb.com">romke@romkeb.com</a>
-<div class="links"><a href="https://www.linkedin.com/in/romke-boomsma-705250225" rel="me">LinkedIn</a><a href="https://github.com/Tsugetsuix" rel="me">GitHub</a><a href="cv.html">My CV</a></div>
-<p class="fine">© 2026 Romke Boomsma</p>
-</footer>
-<div class="end"></div>
-
-<script src="site.js"></script>
 </body>
 </html>
